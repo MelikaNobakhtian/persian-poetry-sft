@@ -30,49 +30,50 @@ For evaluation it uses the prompts and metrics of the
 [Beyond Meter](https://github.com/MelikaNobakhtian/persian-poetry-llm) benchmark (Findings of
 EACL 2027), a separate project; see [Evaluation setup](#evaluation-setup).
 
-> **به فارسی:** این مخزن یک مدل زبانی بازِ ۸ میلیارد پارامتری (Qwen3-8B) را با داده‌های گنجور
-> برای سرودن شعر کلاسیک فارسی در وزن و قالبِ خواسته‌شده تنظیم می‌کند. دقت وزنِ مدل از ۱۴٪ به
-> ۷۹ تا ۸۴٪ می‌رسد، بی‌آنکه نیازی به شعرِ نمونه در پرامپت باشد. مدل، داده‌ها، کد و همهٔ نتایج در دسترس است.
+<p dir="rtl">این مخزن یک مدل زبانی بازِ ۸ میلیارد پارامتری (Qwen3-8B) را با داده‌های گنجور برای سرودن شعر کلاسیک فارسی در وزن و قالبِ خواسته‌شده تنظیم می‌کند. دقت وزنِ مدل از ۱۴٪ به ۷۹ تا ۸۴٪ می‌رسد، بی‌آنکه نیازی به شعرِ نمونه در پرامپت باشد. مدل، داده‌ها، کد و همهٔ نتایج در دسترس است.</p>
 
 ## Samples
 
-Zero-shot outputs of v1 (no example poem in the prompt), from the benchmark grid. These were
-**picked** from poems the classifier scores 100% in meter and that contain no Latin tokens; see
-[`results/generated/`](results/generated/) for all 640 poems per model. Form, meter and
-*radif* come out right; the meaning is often loose.
+Each block is one prompt from the benchmark grid, zero-shot (no example poem in the prompt).
+On the right is v1's poem, **picked** from poems the classifier scores 100% in meter that
+contain no Latin tokens. On the left is the base model's poem for the same prompt, not picked.
+Form, meter and *radif* come out right after fine-tuning; the meaning is often loose. All 640
+poems per model are in [`results/generated/`](results/generated/).
 
 <table dir="rtl">
-<tr><th>رباعی · مسائل عرفانی<br><sub>مفعول مفاعیل مفاعیل فعل</sub></th><th>دوبیتی · سرور و شادی<br><sub>مفاعیلن مفاعیلن فعولن</sub></th></tr>
+<tr><td colspan="2" align="center"><b>رباعی</b> · مسائل عرفانی · <code>مفعول مفاعیل مفاعیل فعل</code></td></tr>
+<tr><th>✅ <span dir="ltr">+ LoRA v1 · 100% in meter</span></th><th>❌ <span dir="ltr">Qwen3-8B base · 0% in meter</span></th></tr>
 <tr><td>
-
-بی معرفتی خویش هر دم پرسیدن<br>
-بیسر و بنی نام و هنر پرسیدن<br>
-چون گرد درت گشتم آهنگ خداست<br>
-در وادی تو از چه گذر پرسیدن
-
+بی معرفتی خویش هر دم پرسیدن &emsp;✦&emsp; بیسر و بنی نام و هنر پرسیدن<br>
+چون گرد درت گشتم آهنگ خداست &emsp;✦&emsp; در وادی تو از چه گذر پرسیدن
 </td><td>
-
-یکی را طالع فرخنده جویند<br>
-سر او طوق مروارید مویند<br>
-هنوز اندر خور باده نبوده<br>
-چو پیمانه به کف با دست بینند
-
+در لحظه ملاقات می‌بینم محبّت &emsp;✦&emsp; خود نیز نیست و محبّت نیست این خود
 </td></tr>
-<tr><th>غزل (سه بیتِ نخست) · عشق و دلتنگی<br><sub>فعلاتن فعلاتن فعلاتن فعلن</sub></th><th>تک‌بیت · عشق و دلتنگی<br><sub>فعلاتن مفاعلن فعلن</sub></th></tr>
+<tr><td colspan="2" align="center"><b>غزل</b> (سه بیتِ نخست) · عشق و دلتنگی · <code>فعلاتن فعلاتن فعلاتن فعلن</code></td></tr>
+<tr><th>✅ <span dir="ltr">+ LoRA v1 · 100% in meter</span></th><th>❌ <span dir="ltr">Qwen3-8B base · 0% in meter</span></th></tr>
 <tr><td>
-
-چون صبا بر هوئی از سر زلفت بگذشت؟<br>
-کجروی چون شب و شامت سر زلفت بگذشت؟<br>
-بو که میگرید مغزم به وداع زمانه<br>
-کاش بیرون ز جهانت سر زلفت بگذشت<br>
-دی دل ژرف عجائی عشق دانی، ور نی<br>
-پر سکندر، از زنگی بسر زلفت بگذشت
-
+چون صبا بر هوئی از سر زلفت بگذشت؟ &emsp;✦&emsp; کجروی چون شب و شامت سر زلفت بگذشت؟<br>
+بو که میگرید مغزم به وداع زمانه &emsp;✦&emsp; کاش بیرون ز جهانت سر زلفت بگذشت<br>
+دی دل ژرف عجائی عشق دانی، ور نی &emsp;✦&emsp; پر سکندر، از زنگی بسر زلفت بگذشت
 </td><td>
-
-خون من گشت دل ز فرسودن<br>
-آن نکویی که از برای تو بود
-
+دلتنگی شد که نه چشمه چشمه &emsp;✦&emsp; به سوی چشمه چشمه گر گر گر<br>
+صبح که خیابان را دل به دل چرخاند &emsp;✦&emsp; جست و جو کرد چشمه چشمه گر گر<br>
+نگاهت که به زخمی سر می کشید &emsp;✦&emsp; در خانهٔ خود را به دل چشمه چشمه گر گر
+</td></tr>
+<tr><td colspan="2" align="center"><b>دوبیتی</b> · سرور و شادی · <code>مفاعیلن مفاعیلن فعولن</code></td></tr>
+<tr><th>✅ <span dir="ltr">+ LoRA v1 · 100% in meter</span></th><th>❌ <span dir="ltr">Qwen3-8B base · 0% in meter</span></th></tr>
+<tr><td>
+یکی را طالع فرخنده جویند &emsp;✦&emsp; سر او طوق مروارید مویند<br>
+هنوز اندر خور باده نبوده &emsp;✦&emsp; چو پیمانه به کف با دست بینند
+</td><td>
+در سروری شادی می‌سوزم با فریاد &emsp;✦&emsp; سالکان را به شیطنت افتاده کردند واداد
+</td></tr>
+<tr><td colspan="2" align="center"><b>تک‌بیت</b> · عشق و دلتنگی · <code>فعلاتن مفاعلن فعلن</code></td></tr>
+<tr><th>✅ <span dir="ltr">+ LoRA v1 · 100% in meter</span></th><th>❌ <span dir="ltr">Qwen3-8B base · 0% in meter</span></th></tr>
+<tr><td>
+خون من گشت دل ز فرسودن &emsp;✦&emsp; آن نکویی که از برای تو بود
+</td><td>
+در دل چاهی که چشمان شوم گم شده &emsp;✦&emsp; به جای نجات، اثربخشی را از دست داده
 </td></tr>
 </table>
 

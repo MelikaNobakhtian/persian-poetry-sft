@@ -51,8 +51,8 @@ print(hafez[0]["theme"], hafez[0]["keywords"])
 | `content_type` | `Verse` / `Prose` / `Unknown` (added) |
 | `poem_format` | form of the first section: `Ghazal`, `Robaee`, `Masnavi`, `Ghete`, `Ghaside`, `Takbeyt`, `Dobeyti`, `Generic`, ... (corrected) |
 | `section_formats` | form of every section |
-| `meter` | Ganjoor's meter label, e.g. `مفاعیلن مفاعیلن مفاعیلن مفاعیلن (هزج مثمن سالم)`; null for 34% of texts |
-| `rhyme_letters` | rhyme letters (قافیه) |
+| `meter` | Ganjoor's meter label, e.g. `مفاعیلن مفاعیلن مفاعیلن مفاعیلن (هزج مثمن سالم)`; see [Missing values](#missing-values) |
+| `rhyme_letters` | rhyme letters (قافیه); see [Missing values](#missing-values) |
 | `n_couplets` | |
 | `text` | one line per hemistich (verse) or paragraph (prose), with Ganjoor's diacritics |
 | `verse_positions` | per line: `Right` / `Left` (first / second hemistich), `Paragraph`, ... |
@@ -61,6 +61,54 @@ print(hafez[0]["theme"], hafez[0]["keywords"])
 **Annotation prompt** (DeepSeek-V4-Flash, reasoning off): extract the main theme as one concise
 phrase, 3–8 keywords and 2–5 key phrases, all in Persian and grounded in the poem,
 returned as JSON. The full prompt is in `ganjoor/05_enrich.py`.
+
+## Missing values
+
+`meter` and `rhyme_letters` come from Ganjoor unchanged. Nothing was guessed or filled in, so a
+null means Ganjoor has no label. The nulls break down as follows:
+
+| | `meter` | `rhyme_letters` |
+|---|---:|---:|
+| verse texts with a label | **87,364 of 126,145 (69.3%)** | **91,882 of 126,145 (72.8%)** |
+| null because the text is prose (`content_type == "Prose"`) | 5,343 | 5,275 |
+| null because the text is a *masnavi* | n/a | 13,364 |
+| null because Ganjoor has not labelled any of that poet's works yet | 18,413 (86 poets) | 16,925 (96 poets)* |
+| null for some poems of a poet whose other poems are labelled | 20,368 | 3,974 |
+| other (`Unknown` content type) | 2 | 1 |
+| **total null** | **44,126** | **39,539** |
+
+\*not counting their masnavis, which are in the row above.
+
+- **Prose** has neither a meter nor a rhyme.
+- **Masnavi** rhymes couplet by couplet (aa bb cc …), so there is no single rhyme for the
+  poem; a null is the correct value. Only 199 masnavis carry a rhyme label. Leave masnavis out
+  and 81.4% of verse texts have a rhyme label.
+- **Unlabelled poets.** Ganjoor's labels are incomplete for some collections, and for 86 poets
+  no poem has a meter label yet (the largest: Safi Alishah, 1,894 poems; Sayyida-ye Nasafi,
+  1,078; Fayyaz Lahiji, 940). These nulls reflect the state of the labelling, not anything
+  about the poems themselves.
+
+The major poets are well covered:
+
+| poet | verse texts | with `meter` | with `rhyme_letters` |
+|---|---:|---:|---:|
+| Saeb Tabrizi | 9,874 | 93.8% | 98.6% |
+| Rumi | 6,252 | 98.5% | 83.0% |
+| Attar | 4,917 | 100% | 64.9%† |
+| Jami | 3,379 | 87.0% | 69.0%† |
+| Saadi | 1,971 | 81.1% | 67.8%† |
+| Ferdowsi | 778 | 100% | 0%† |
+| Hafez | 695 | 90.6% | 89.9% |
+| Vahshi Bafqi | 651 | 100% | 84.0% |
+| Khayyam | 391 | 82.1% | 82.1% |
+| Baba Taher | 368 | 100% | 100% |
+
+†mostly masnavis (the whole Shahnameh, for Ferdowsi), where no single rhyme exists.
+
+The same holds for the LLM annotations. `theme` is null for 15,625 texts: 5,352 prose or
+`Unknown`, 10,190 verse texts longer than 30 couplets (outside the annotation scope), and only
+77 in-scope poems where the model's answer could not be parsed. `keywords` and `key_phrases`
+are missing in a further 4 and 61 annotated poems.
 
 ## Left out
 
