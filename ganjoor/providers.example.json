@@ -1,0 +1,9 @@
+[
+  {
+    "name": "deepseek",
+    "url": "https://api.deepseek.com/chat/completions",
+    "key_env": "DEEPSEEK_API_KEY",
+    "model": "deepseek-chat",
+    "thinking_disabled": true
+  }
+]

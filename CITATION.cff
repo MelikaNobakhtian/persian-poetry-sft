@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code, model, or data, please cite it as below, together with the benchmark paper."
+title: "Persian Poetry SFT: teaching Qwen3-8B classical Persian meter"
+authors:
+  - family-names: Nobakhtian
+    given-names: Melika
+license: MIT
+repository-code: "https://github.com/MelikaNobakhtian/persian-poetry-sft"
+references:
+  - type: conference-paper
+    title: "Beyond Meter: Benchmarking Formal Compliance, Lexical Diversity, and Aesthetic Quality in Persian Poetry Generation"
+    authors:
+      - family-names: Nobakhtian
+        given-names: Melika
+      - family-names: Rashidi
+        given-names: Golboo
+      - family-names: Ahmadi
+        given-names: Erfan
+      - family-names: Yaghoobzadeh
+        given-names: Yadollah
+      - family-names: Pilehvar
+        given-names: Mohammad Taher
+    collection-title: "Findings of the Association for Computational Linguistics: EACL 2027"
+    publisher:
+      name: "Association for Computational Linguistics"
+    year: 2027

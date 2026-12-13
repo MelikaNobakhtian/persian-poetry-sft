@@ -1,0 +1,17 @@
+# generation / training (a CUDA GPU with >= 24 GB; see README for the Turing fp16 notes)
+torch>=2.4
+transformers>=5.13
+peft>=0.20
+accelerate>=1.15
+# data pipeline, export, tables, figures
+pyarrow>=15
+pandas>=2.2
+matplotlib>=3.9
+tabulate
+requests            # ganjoor/05_enrich.py
+# evaluation (vendored from the Beyond Meter repo)
+numpy
+scipy
+hazm==0.10.0
+sentence-transformers>=5.6
+tqdm

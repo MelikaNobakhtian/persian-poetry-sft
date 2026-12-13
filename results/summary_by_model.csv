@@ -1,0 +1,4 @@
+model,meter_accuracy,distinct_2,novelty_2,self_bleu,ppl_beyt_llama,poems_with_latin_tokens_pct,verbatim_ganjoor_hemistichs
+qwen3-8b-base,13.6,82.9,31.9,5.9,67.5,3.8,12
+qwen3-8b-sft-v1,78.7,95.5,38.5,3.7,139.6,13.9,0
+qwen3-8b-sft-v2,83.7,95.2,34.9,3.9,131.3,28.7,0
