@@ -34,47 +34,48 @@ EACL 2027), a separate project; see [Evaluation setup](#evaluation-setup).
 
 ## Samples
 
-Each block is one prompt from the benchmark grid, zero-shot (no example poem in the prompt).
-On the right is v1's poem, **picked** from poems the classifier scores 100% in meter that
-contain no Latin tokens. On the left is the base model's poem for the same prompt, not picked.
-Form, meter and *radif* come out right after fine-tuning; the meaning is often loose. All 640
-poems per model are in [`results/generated/`](results/generated/).
+Zero-shot outputs of v1 (no example poem in the prompt), from the benchmark grid. These were
+**picked** from poems the classifier scores 100% in meter and that contain no Latin tokens; see
+[`results/generated/`](results/generated/) for all 640 poems per model. Form, meter and
+*radif* come out right; the meaning is often loose.
 
 <table dir="rtl">
-<tr><td colspan="2" align="center"><b>رباعی</b> · مسائل عرفانی · <code>مفعول مفاعیل مفاعیل فعل</code></td></tr>
-<tr><th>✅ <span dir="ltr">+ LoRA v1 · 100% in meter</span></th><th>❌ <span dir="ltr">Qwen3-8B base · 0% in meter</span></th></tr>
-<tr><td>
-بی معرفتی خویش هر دم پرسیدن &emsp;✦&emsp; بیسر و بنی نام و هنر پرسیدن<br>
-چون گرد درت گشتم آهنگ خداست &emsp;✦&emsp; در وادی تو از چه گذر پرسیدن
-</td><td>
-در لحظه ملاقات می‌بینم محبّت &emsp;✦&emsp; خود نیز نیست و محبّت نیست این خود
-</td></tr>
-<tr><td colspan="2" align="center"><b>غزل</b> (سه بیتِ نخست) · عشق و دلتنگی · <code>فعلاتن فعلاتن فعلاتن فعلن</code></td></tr>
-<tr><th>✅ <span dir="ltr">+ LoRA v1 · 100% in meter</span></th><th>❌ <span dir="ltr">Qwen3-8B base · 0% in meter</span></th></tr>
-<tr><td>
-چون صبا بر هوئی از سر زلفت بگذشت؟ &emsp;✦&emsp; کجروی چون شب و شامت سر زلفت بگذشت؟<br>
-بو که میگرید مغزم به وداع زمانه &emsp;✦&emsp; کاش بیرون ز جهانت سر زلفت بگذشت<br>
-دی دل ژرف عجائی عشق دانی، ور نی &emsp;✦&emsp; پر سکندر، از زنگی بسر زلفت بگذشت
-</td><td>
-دلتنگی شد که نه چشمه چشمه &emsp;✦&emsp; به سوی چشمه چشمه گر گر گر<br>
-صبح که خیابان را دل به دل چرخاند &emsp;✦&emsp; جست و جو کرد چشمه چشمه گر گر<br>
-نگاهت که به زخمی سر می کشید &emsp;✦&emsp; در خانهٔ خود را به دل چشمه چشمه گر گر
-</td></tr>
-<tr><td colspan="2" align="center"><b>دوبیتی</b> · سرور و شادی · <code>مفاعیلن مفاعیلن فعولن</code></td></tr>
-<tr><th>✅ <span dir="ltr">+ LoRA v1 · 100% in meter</span></th><th>❌ <span dir="ltr">Qwen3-8B base · 0% in meter</span></th></tr>
-<tr><td>
-یکی را طالع فرخنده جویند &emsp;✦&emsp; سر او طوق مروارید مویند<br>
-هنوز اندر خور باده نبوده &emsp;✦&emsp; چو پیمانه به کف با دست بینند
-</td><td>
-در سروری شادی می‌سوزم با فریاد &emsp;✦&emsp; سالکان را به شیطنت افتاده کردند واداد
-</td></tr>
-<tr><td colspan="2" align="center"><b>تک‌بیت</b> · عشق و دلتنگی · <code>فعلاتن مفاعلن فعلن</code></td></tr>
-<tr><th>✅ <span dir="ltr">+ LoRA v1 · 100% in meter</span></th><th>❌ <span dir="ltr">Qwen3-8B base · 0% in meter</span></th></tr>
-<tr><td>
-خون من گشت دل ز فرسودن &emsp;✦&emsp; آن نکویی که از برای تو بود
-</td><td>
-در دل چاهی که چشمان شوم گم شده &emsp;✦&emsp; به جای نجات، اثربخشی را از دست داده
-</td></tr>
+<tr>
+<td align="center" width="50%" valign="top">
+<b>رباعی</b><br>
+<sub>مسائل عرفانی</sub><br><code>مفعول مفاعیل مفاعیل فعل</code>
+<hr>
+بی معرفتی خویش هر دم پرسیدن<br>بیسر و بنی نام و هنر پرسیدن<br><br>
+چون گرد درت گشتم آهنگ خداست<br>در وادی تو از چه گذر پرسیدن
+<br><br>
+</td>
+<td align="center" width="50%" valign="top">
+<b>دوبیتی</b><br>
+<sub>سرور و شادی</sub><br><code>مفاعیلن مفاعیلن فعولن</code>
+<hr>
+یکی را طالع فرخنده جویند<br>سر او طوق مروارید مویند<br><br>
+هنوز اندر خور باده نبوده<br>چو پیمانه به کف با دست بینند
+<br><br>
+</td>
+</tr>
+<tr>
+<td align="center" width="50%" valign="top">
+<b>غزل · سه بیتِ نخست</b><br>
+<sub>عشق و دلتنگی</sub><br><code>فعلاتن فعلاتن فعلاتن فعلن</code>
+<hr>
+چون صبا بر هوئی از سر زلفت بگذشت؟<br>کجروی چون شب و شامت سر زلفت بگذشت؟<br><br>
+بو که میگرید مغزم به وداع زمانه<br>کاش بیرون ز جهانت سر زلفت بگذشت<br><br>
+دی دل ژرف عجائی عشق دانی، ور نی<br>پر سکندر، از زنگی بسر زلفت بگذشت
+<br><br>
+</td>
+<td align="center" width="50%" valign="top">
+<b>تک‌بیت</b><br>
+<sub>عشق و دلتنگی</sub><br><code>فعلاتن مفاعلن فعلن</code>
+<hr>
+خون من گشت دل ز فرسودن<br>آن نکویی که از برای تو بود
+<br><br>
+</td>
+</tr>
 </table>
 
 ## Quick start
